@@ -1,26 +1,44 @@
-install.packages("devtools")
-library(devtools)
-install_github("statisticsnorway/struktuR")
-library(struktuR)
-install_github("statisticsnorway/SSBpris")
+#install.packages("devtools")
+#library(devtools)
+#install_github("statisticsnorway/struktuR")
+#library(struktuR)
+#install_github("statisticsnorway/SSBpris")
 library(SSBpris)
-load(file="/ssb/bruker/ave/SSBpris/data/priceData.RData")
 
-browseVignettes("struktuR")
-browseVignettes("SSBpris")
-getwd()
+data("priceData")
 
 #Bruk av CalcInd uten consumVar gir alle elementærindeksene som output 
-CalcInd(data=priceData, baseVar="b1", pVar="p1", type="jevons", groupVar="varenr", wVar = "weight")
+CalcInd(data=priceData, baseVar="b1", pVar="p1", type="jevons", groupVar="varenr", consumVar = NULL, wVar = "weight")
 
 
 #Bruk av CalcInd med consumVar gir indeksen for hver verdi av consumVar
 CalcInd(data=priceData, baseVar="b1", pVar="p1", type="jevons", groupVar="varenr", consumVar = "coicop", wVar = "weight")
 
-#Bruk av CalcInd med consumVar gir indeksen for hver verdi av consumVar
+
 #For hovedindeks, lag en consumVar som er lik for alle
 priceData$en <- 1 
 CalcInd(data=priceData, baseVar="b1", pVar="p1", type="jevons", groupVar="varenr", consumVar = "en", wVar = "weight")
+
+#CalcIndS2
+CalcIndS2(data=priceData, baseVar="b1", pVar="p1", groupVar="varenr", type = "jevons")$s2 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

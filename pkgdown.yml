@@ -1,10 +1,9 @@
-pandoc: 3.1.11
-pkgdown: 2.0.9
+pandoc: 3.8.3
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   SSBpris-vignette: SSBpris-vignette.html
-last_built: 2024-05-28T08:11Z
+last_built: 2026-12-14T11:57Z
 urls:
   reference: https://statisticsnorway.github.io/SSBpris/reference
   article: https://statisticsnorway.github.io/SSBpris/articles
-
